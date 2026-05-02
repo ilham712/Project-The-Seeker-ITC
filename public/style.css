@@ -1,0 +1,309 @@
+/* VARIABEL & RESET */
+:root {
+  --primary: #14532d;
+  --bg-light: #ecfdf5;
+  --bg-body: #fffbeb;
+  --border: #d1d5db;
+  --radius: 8px;
+}
+
+/* ===== A1: REAL-TIME FEEDBACK ===== */
+body { transition: background-color 0.3s ease; }
+body.emisi-rendah { background-color: #28a745 !important; }   /* 🟢 Hijau */
+body.emisi-sedang { background-color: #ffc107 !important; }   /* 🟡 Kuning */
+body.emisi-tinggi { background-color: #dc3545 !important; }   /* 🔴 Merah */
+
+* { 
+    box-sizing: 
+    border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+/* LAYOUT UTAMA */
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg-body);
+  color: #1f2937;
+  line-height: 1.6;
+  display: flex; 
+  flex-direction: column; 
+  min-height: 100vh;
+}
+
+header { 
+    background: var(--primary); 
+    color: white; 
+    text-align: center; 
+    padding: 1rem; 
+    position: sticky; 
+    top: 0; 
+    z-index: 10; 
+}
+
+main { 
+    flex: 1; 
+    width: 100%; 
+    max-width: 800px; 
+    margin: 1.5rem auto; 
+    padding: 0 1rem; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 1.5rem; 
+}
+
+/* SECTION HOME & KALKULATOR */
+#home { 
+    background: var(--primary); 
+    color: white; 
+    padding: 1.5rem; 
+    border-radius: var(--radius);
+    text-align: center; 
+}
+
+#home h2 { 
+    color: #d1fae5; 
+    margin-bottom: 0.5rem; 
+    border-bottom: 1px solid #eee;
+}
+
+.kalkulator { 
+    background: white; 
+    padding: 1.5rem; 
+    border-radius: var(--radius); 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+}
+
+.kalkulator h2 { 
+    text-align: center; 
+    margin-bottom: 1.5rem; 
+    color: var(--primary); 
+}
+
+/* FORM INPUT */
+.form-section { 
+    margin-bottom: 1.2rem; 
+    padding-bottom: 1rem; 
+    border-bottom: 1px solid #eee; 
+}
+
+.form-section:last-child { 
+    border: none; 
+    margin: 0; 
+    padding: 0; 
+}
+
+.form-group { 
+    margin-bottom: 1rem; 
+}
+
+.form-group label { 
+    display: block; 
+    font-weight: 600; 
+    margin-bottom: 0.4rem; 
+}
+
+.form-group input { 
+    width: 100%; 
+    padding: 0.8rem; 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); 
+    font-size: 1rem; 
+}
+
+.form-group input:focus { 
+    outline: 2px solid var(--primary); 
+    border-color: transparent; 
+}
+
+/* RADIO BUTTON */
+.radio-group { 
+    display: flex; 
+    gap: 1rem; 
+    flex-wrap: wrap; 
+}
+
+.radio-group label { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.5rem; 
+    padding: 0.5rem 1rem; 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); 
+    cursor: pointer; 
+}
+
+/* TOMBOL */
+.button-group { 
+    display: flex; 
+    gap: 0.8rem; 
+    flex-wrap: wrap; 
+    margin-top: 1rem; 
+}
+
+button { 
+    flex: 1; 
+    padding: 0.9rem; 
+    border: none; 
+    border-radius: var(--radius); 
+    font-weight: 600; 
+    cursor: pointer; 
+    min-height: 48px; 
+    transition: 0.2s; 
+}
+
+.btn-primary { 
+    background: var(--primary); 
+    color: white; 
+}
+
+.btn-primary:hover { 
+    background: #0f3d20; 
+}
+
+.btn-secondary { 
+    background: #6b7280; 
+    color: white; 
+}
+
+.btn-secondary:hover { 
+    background: #4b5563; 
+}
+
+/* HASIL & FOOTER */
+.result-area { 
+    margin-top: 1.5rem; 
+    padding: 1rem; 
+    background: var(--bg-light); 
+    border-left: 4px solid var(--primary); 
+    border-radius: var(--radius); 
+}
+
+.hidden { 
+    display: none; 
+}
+
+footer { 
+    text-align: center; 
+    padding: 1.5rem; 
+    color: #666; 
+    font-size: 0.9rem; 
+    background: #f9fafb; 
+    margin-top: auto; 
+}
+
+/* RESPONSIF (375px (untuk mobile) & 1280px (untuk dekstop) ) */
+@media (max-width: 375px) {
+  main { padding: 0 0.8rem; margin: 1rem auto; }
+  .kalkulator, #home { padding: 1rem; }
+  button { width: 100%; }
+}
+@media (min-width: 1280px) {
+  main { max-width: 1000px; }
+  .kalkulator { padding: 2rem; }
+}
+
+/* ===== A2: INTERACTIVE TIPS CHECKLIST ===== */
+.tips-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.tips-section h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.tips-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tip-item {
+  margin-bottom: 0.8rem;
+}
+
+.tip-item label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 1rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tip-item label:hover {
+    border-color: var(--primary);
+    background: var(--primary-bg);
+}
+
+.tip-item input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.tip-text {
+flex: 1;
+font-size: 0.95rem;
+transition: var(--transition);
+}
+
+.tip-icon {
+    font-size: 1.2rem;
+    color: var(--primary);
+    opacity: 0;
+    transform: scale(0,8);
+    transition: var(--transition);
+}
+
+/* Efek saat checkbox dicentang */
+.tip-item input[type="checkbox"]:checked + .tip-text{
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.tip-item input[type="checkbox"]:checked ~ .tip-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.tip-item input[type="checkbox"]:checked + .tip-text + .tip-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+/* 💬 Pesan motivasi */
+
+.motivasi {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--primary-bg);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-weight: 500;
+  color: var(--primary);
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.motivasi:empty {
+  display: none;
+} 

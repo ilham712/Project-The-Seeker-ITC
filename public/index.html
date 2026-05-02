@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Track — Personal Carbon Footprint Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🌍 Eco-Track</h1>
+    </header>
+
+    <main>
+      <section id="home">
+        <h2>Selamat Datang di Personal Carbon Footprint Tracker</h2>
+        <p>
+          Platform yang membantu pengguna menghitung dan menyadari jejak karbon
+          harian mereka.
+        </p>
+      </section>
+
+      <section class="kalkulator">
+        <h2>🧮 Kalkulator Jejak Karbon</h2>
+        <form id="form-input">
+          <!-- Transportasi -->
+          <div class="form-section">
+            <h3>🚗 Transportasi</h3>
+
+            <div class="form-group">
+              <label for="jarak">Jarak Tempuh (km)</label>
+              <input
+                type="number"
+                id="jarak"
+                name="jarak"
+                placeholder="Contoh: 10"
+                min="0"
+                step="0.1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Jenis Kendaraan</label>
+              <div class="radio-group">
+                <label>
+                  <input type="radio" name="kendaraan" value="motor" checked />
+                  🏍️ Motor
+                </label>
+
+                <label>
+                  <input type="radio" name="kendaraan" value="mobil" />
+                  🚗Mobil
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Energi -->
+          <div class="form-section">
+            <h3>⚡ Penggunaan Energi</h3>
+            <div class="form-group">
+              <label for="durasi_ac">Durasi AC (jam)</label>
+              <input
+                type="number"
+                id="durasi_ac"
+                name="durasi_ac"
+                placeholder="Contoh: 3"
+                min="0"
+                step="0.5"
+              />
+            </div>
+            <div class="form-group">
+              <label for="durasi_laptop">Durasi Laptop (jam)</label>
+              <input
+                type="number"
+                id="durasi_laptop"
+                name="durasi_laptop"
+                placeholder="Contoh: 5"
+                min="0"
+                step="0.5"
+              />
+            </div>
+          </div>
+
+          <!-- Tombol -->
+          <div class="button-group">
+            <button type="submit" id="btn-hitung" class="btn-primary">
+              🔢 Hitung Emisi
+            </button>
+            <button type="button" id="btn-reset" class="btn-secondary">
+              🔄 Reset
+            </button>
+          </div>
+        </form>
+
+        <!-- Area Hasil -->
+        <section id="result-area" class="result-area hidden">
+          <h3>📊 Hasil Perhitungan</h3>
+          <div id="result-content"></div>
+        </section>
+
+        <!-- A2: Action Plan Checklist -->
+         <section id="tips-section" class="tips-section">
+            <h3>Action Plan: Kurangi Emisi Carbonmu</h3>
+            <p class="tips-desc">Centang tips yang sudah kamu lakukan hari ini:</p>
+
+            <ul class="tips-list">
+              <li class="tip-item">
+                <label>
+                  <input type="checkbox" class="tip-check" data-action="transport" />
+                  <span class="tip-text">🚌 Gunakan transportasi umum</span>
+                  <span class="tip-icon">✓</span>
+                </label>
+              </li>
+
+              <li class="tip-item">
+                <label>
+                  <input type="checkbox" class="tip-check" data-action="sepeda" />
+                  <span class="tip-text">🚲 Naik sepeda untuk jarak dekat</span>
+                  <span class="tip-icon">✓</span>
+                </label>
+              </li>
+
+              <li class="tip-item">
+                <label>
+                  <input type="checkbox" class="tip-check" data-action="ac" />
+                  <span class="tip-text">❄️ Kurangi penggunaan AC (pakai kipas)</span>
+                  <span class="tip-icon">✓</span>
+                </label>
+              </li>
+
+              <li class="tip-item">
+                <label>
+                  <input type="checkbox" class="tip-check" data-action="laptop" />
+                  <span class="tip-text">💻 Matikan laptop saat tidak digunakan</span>
+                  <span class="tip-icon">✓</span>
+                </label>
+              </li>
+
+              <li class="tip-item">
+                <label>
+                  <input type="checkbox" class="tip-check" data-action="charger" />
+                  <span class="tip-text">🔌 Cabut charger saat tidak dipakai</span>
+                  <span class="tip-icon">✓</span>
+                </label>
+              </li>
+            </ul>
+
+            <p id="motivasi" class="motivasi"></p>
+         </section>
+
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 The Seeker ITC UPNYK — Web Development Mini Project</p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
