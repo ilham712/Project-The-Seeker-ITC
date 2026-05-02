@@ -135,14 +135,14 @@ const pesanMotivasi = [
 
 // Fungsi update pesan motivasi
 function updateMotivasi() {
-  const checkeCount = document.querySelectorAll('.tip-check:checked').length;
+  const checkedCount = document.querySelectorAll('.tip-check:checked').length;
 
   // Ambil pesan sesuai jumlah (maksimal index 5)
   const index = Math.min(checkedCount, pesanMotivasi.length - 1);
   motivasiEl.textContent = pesanMotivasi[index];
 }
 
-// 4. Pasang listener ke semua checkbox
+// Pasang listener ke semua checkbox
 tipChecks.forEach(checkbox => {
   checkbox.addEventListener('change', function() {
     // Update motivasi saat ada perubahan
@@ -157,6 +157,6 @@ tipChecks.forEach(checkbox => {
   });
 });
 
-// 5. Inisialisasi pesan saat halaman load (opsional)
+// Inisialisasi pesan saat halaman load (opsional)
 updateMotivasi();
 
